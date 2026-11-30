@@ -8,7 +8,7 @@ window.SITE_DATA = {
 
   experience: [
     {
-      role: "Teaching Assistant / Media & Marketing Lead",
+      role: "Teaching Assistant / Media & Marketing Support",
       org: "Liminal Math",
       url: "https://www.liminalmath.com/",
       location: "Remote",
