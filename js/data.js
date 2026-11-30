@@ -141,7 +141,7 @@ window.SITE_DATA = {
       category: "Web",
       status: "Live",
       summary: "Built and designed the personal portfolio website.",
-      link: "https://durvalogy.up.railway.app/"
+      link: "https://durvology.pages.dev/"
     }
   ],
 
