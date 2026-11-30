@@ -80,6 +80,11 @@ window.SITE_DATA = {
 
   haikus: [
     {
+      lines: ["First snow I have seen", "Fall from sky all white it brings", "Joy fills me completely"],
+      author: "Sahil Ohe",
+      date: "Nov 30, 2026"
+    },
+    {
       lines: ["What Zen is, tell me", "In autumn I look to find", "Journey it might be"],
       author: "Sahil Ohe",
       date: "Oct 21, 2026"
