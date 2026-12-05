@@ -126,6 +126,14 @@ window.SITE_DATA = {
         "Designed and built the whole website, from the design through the backend integrations."
     },
     {
+      title: "Liminal Math Tracker",
+      category: "Web",
+      status: "Live",
+      summary:
+        "A shared team board for Liminal Math: each member is a canvas note with tasks, timers, workstreams, and dependencies, plus scratch notes and JSON import/export, synced on Cloudflare Pages and D1.",
+      link: "https://liminaltracker.pages.dev/"
+    },
+    {
       title: "Jake or Fake",
       category: "Web",
       status: "Live",
