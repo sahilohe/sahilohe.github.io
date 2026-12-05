@@ -148,8 +148,12 @@
           .map(esc)
           .join(" &middot; ");
 
-        var title = project.link
-          ? '<a href="' + esc(project.link) + '" target="_blank" rel="noopener">' + esc(project.title) + "</a>"
+        var href = project.link;
+        var external = href && /^https?:\/\//i.test(href);
+        var title = href
+          ? external
+            ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(project.title) + "</a>"
+            : '<a href="' + esc(href) + '">' + esc(project.title) + "</a>"
           : esc(project.title);
 
         return (

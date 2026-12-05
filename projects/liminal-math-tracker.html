@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liminal Math Tracker - Sahil Ohe</title>
+    <meta name="description" content="Overview of Liminal Math Tracker: a private shared canvas board for team coordination—member notes, tasks, months, scratch notes, and workflow." />
+    <meta name="author" content="Sahil Ohe" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script>
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-top">
+          <img class="header-photo" src="../assets/profile.jpg" alt="Sahil Ohe" width="96" height="96" />
+          <h1>Sahil Ohe</h1>
+        </div>
+        <p class="subtitle">Aspiring Mathematician</p>
+        <div class="header-links">
+          <a href="https://github.com/sahilohe" target="_blank" rel="noopener">GitHub</a> /
+          <a href="https://x.com/sahil_ohe" target="_blank" rel="noopener">X</a> /
+          <a href="https://www.linkedin.com/in/sahil-ohe-5840b22a7/" target="_blank" rel="noopener">LinkedIn</a> /
+          <a href="../assets/Sahil_Ohe_CV.pdf" target="_blank" rel="noopener">CV</a> /
+          <a href="mailto:sahilohe97@gmail.com">Email</a>
+        </div>
+        <hr class="header-separator" />
+        <nav>
+          <a href="../index.html">About</a>
+          <a href="../projects.html" class="active">Projects &amp; Work</a>
+          <a href="../research.html">Research &amp; Notes</a>
+          <a href="../library.html">Bookshelf</a>
+        </nav>
+      </header>
+
+      <main class="essay">
+        <p class="essay-back"><a href="../projects.html">Projects &amp; Work</a></p>
+        <h1>Liminal Math Tracker</h1>
+
+        <section class="abstract">
+          <p>
+            A browser-based coordination board built for Liminal Math. It is not public: this page is a portfolio overview only—how the canvas, notes, and month-based workflow fit together. Screenshots use a fictional example team member so real board data stays private.
+          </p>
+        </section>
+
+        <ol class="essay-toc">
+          <li><a href="#idea">What it is</a></li>
+          <li><a href="#bar">The bar</a></li>
+          <li><a href="#canvas">Canvas and member notes</a></li>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#months">Months</a></li>
+          <li><a href="#scratch">Scratch notes</a></li>
+          <li><a href="#files">Import and export</a></li>
+          <li><a href="#sync">Live board</a></li>
+          <li><a href="#workflow">Typical workflow</a></li>
+        </ol>
+
+        <section id="idea">
+          <h2>What it is</h2>
+          <p>
+            Each team gets one infinite canvas. People on that team appear as draggable sticky notes. Tasks, timers, collaborators, and dependencies live on those notes. A separate scratch-notes panel holds reminders that are not tied to a person. The board is month-aware so planning can focus on the current cycle without losing history.
+          </p>
+          <p>
+            I designed and built the app (front end, sync layer, and deployment). Access stays inside Liminal Math; there is no public link here.
+          </p>
+        </section>
+
+        <section id="bar">
+          <h2>The bar</h2>
+          <figure>
+            <img src="liminal-math-tracker/members-menu.png" alt="Top bar with month selector, done count, and menus for Members, Notes, and File." width="1200" height="720" />
+            <figcaption>Month filter, progress count, and menus for members, scratch notes, and files.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Month</strong> — Focus on one month or view <strong>All months</strong> for every note still on the board.</li>
+            <li><strong>Done count</strong> — Completed tasks versus tasks visible in the selected month.</li>
+            <li><strong>Members</strong> — Add someone to the canvas or remove them from the month on screen.</li>
+            <li><strong>Notes</strong> — Open scratch notes; the badge is how many belong to the selected month.</li>
+            <li><strong>File</strong> — JSON import/export, CSV export, and PNG snapshot of member notes.</li>
+          </ul>
+          <p>
+            A status dot shows whether the browser is synced with the shared board, saving, offline, or holding changes locally only.
+          </p>
+        </section>
+
+        <section id="canvas">
+          <h2>Canvas and member notes</h2>
+          <figure>
+            <img src="liminal-math-tracker/add-member.png" alt="Dialog to add a member with name, role, and task focus fields." width="900" height="520" />
+            <figcaption>Add member: name, role, and task focus—all three appear on the note.</figcaption>
+          </figure>
+          <figure>
+            <img src="liminal-math-tracker/board.png" alt="Example sticky note on an infinite canvas with one open task." width="1200" height="800" />
+            <figcaption>Drag the header to move a note; resize from the corner. Pan empty space and zoom from the controls.</figcaption>
+          </figure>
+          <p>
+            <strong>Add member</strong> asks for a display name, role, and task focus (the kind of work that belongs on that note). The note header supports colour, lock (no resize), edit, and remove.
+          </p>
+          <p>
+            Pan by dragging the canvas background. Zoom runs from 20% to 200%; <strong>Fit notes</strong> brings every visible note into view. With a specific month selected, removing someone drops them from that month only; on <strong>All months</strong>, remove takes them off the canvas entirely.
+          </p>
+        </section>
+
+        <section id="tasks">
+          <h2>Tasks</h2>
+          <p>
+            Type at the bottom of a note and press <strong>Add</strong>. New tasks land in the month chosen in the bar (or the current month when <strong>All months</strong> is selected).
+          </p>
+          <p>
+            Each row shows priority, status, optional deadline, and how long the task has been open. Checking the box completes it; completed tasks sort below open ones and any running timer pauses.
+          </p>
+          <figure>
+            <img src="liminal-math-tracker/task-panel.png" alt="Task detail panel with status, priority, month, deadline, and people links." width="1000" height="700" />
+            <figcaption>Task panel: owner, status, priority, month, deadline, collaborators, and dependencies.</figcaption>
+          </figure>
+          <h3>Details and people</h3>
+          <ul>
+            <li>Changing the <strong>owner</strong> moves the task onto that person’s note.</li>
+            <li><strong>Status</strong> — Not started, In progress, Blocked, In review, Completed.</li>
+            <li><strong>Priority</strong> — Low through Urgent.</li>
+            <li>Collaborators can be linked as Collaborator, Contributor, or Reviewer; a line draws to their note.</li>
+          </ul>
+          <h3>Dependencies, time, and moves</h3>
+          <ul>
+            <li>Tasks can block on other tasks until those finish.</li>
+            <li>Drag a task row onto another note to reassign ownership.</li>
+            <li>Per-task timers record effort; delete asks for confirmation if time was logged.</li>
+          </ul>
+        </section>
+
+        <section id="months">
+          <h2>Months</h2>
+          <p>
+            The month menu offers the current month, the next two, and any month that already has tasks or scratch notes. Open tasks from an earlier month still appear in later months with a <strong>From</strong> label until they are completed or moved. Finished work stays in the month it belongs to.
+          </p>
+          <p>
+            When the bar is on the current month and the previous month still has unfinished tasks, <strong>Carry Forward Tasks</strong> can move that work into the current month in one step (move, not duplicate).
+          </p>
+        </section>
+
+        <section id="scratch">
+          <h2>Scratch notes</h2>
+          <figure>
+            <img src="liminal-math-tracker/notes.png" alt="Scratch notes side panel with text area and month picker." width="900" height="600" />
+            <figcaption>Scratch notes sit beside the canvas—they are not tasks and do not appear on PNG exports.</figcaption>
+          </figure>
+          <p>
+            Use scratch notes for team reminders that should not sit on a person’s note. Each note has its own month; the panel lists notes for the selected month (newest first). Plain text only.
+          </p>
+        </section>
+
+        <section id="files">
+          <h2>Import and export</h2>
+          <figure>
+            <img src="liminal-math-tracker/file-menu.png" alt="File menu with import JSON, save JSON, export CSV, and export PNG." width="700" height="400" />
+            <figcaption>Backups and bringing a prepared plan onto the board.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Import JSON</strong> — Merge a file into the open canvas (members, tasks, notes); does not wipe existing data.</li>
+            <li><strong>Save JSON</strong> — Download a backup of the current canvas.</li>
+            <li><strong>Export CSV</strong> — Tasks and scratch notes as spreadsheets.</li>
+            <li><strong>Export PNG</strong> — Raster of member notes for the month on screen (not scratch notes).</li>
+          </ul>
+        </section>
+
+        <section id="sync">
+          <h2>Live board</h2>
+          <p>
+            Edits propagate to the shared board without a separate Save action; open sessions refresh on a short interval and when a tab becomes visible again. Concurrent edits on the same canvas resolve to one winning version—the other client reloads the shared copy. The UI is built for desktop: pan, zoom, and dense menus are awkward on small screens.
+          </p>
+        </section>
+
+        <section id="workflow">
+          <h2>Typical workflow</h2>
+          <ol>
+            <li>Open your team’s canvas.</li>
+            <li>Add members with role and task focus; colour notes if that helps scanning.</li>
+            <li>Keep the bar on the current month; add tasks on the owner’s note and set status when work is real.</li>
+            <li>Use scratch notes for reminders that are not someone’s task.</li>
+            <li>Link collaborators when review or handoff matters—the line between notes is the handoff.</li>
+            <li>At month boundaries, carry unfinished tasks forward if offered, then trim members who should not appear in the new month.</li>
+            <li>Save JSON or export CSV before a heavy week or after a large import.</li>
+          </ol>
+        </section>
+      </main>
+
+      <footer>
+        <div class="footer-content">
+          <div class="copyright">&copy; <span id="year"></span> Sahil Ohe</div>
+          <div class="theme-toggle-container">
+            <div id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" role="button" tabindex="0">
+              <div class="theme-option dark" data-theme="dark">🌙</div>
+              <div class="theme-option light" data-theme="light">☀️</div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/theme.js"></script>
+  </body>
+</html>

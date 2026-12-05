@@ -128,10 +128,10 @@ window.SITE_DATA = {
     {
       title: "Liminal Math Tracker",
       category: "Web",
-      status: "Live",
+      status: "Internal",
       summary:
-        "A shared team board for Liminal Math: each member is a canvas note with tasks, timers, workstreams, and dependencies, plus scratch notes and JSON import/export, synced on Cloudflare Pages and D1.",
-      link: "https://liminaltracker.pages.dev/"
+        "A private shared board for Liminal Math teams: infinite canvas, member notes, tasks, timers, dependencies, and scratch notes, with live sync. Overview and workflow on the project page (no public app link).",
+      link: "projects/liminal-math-tracker.html"
     },
     {
       title: "Jake or Fake",
